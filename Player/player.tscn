@@ -1,0 +1,48 @@
+[gd_scene load_steps=8 format=3 uid="uid://c17dnxjh4rxo5"]
+
+[ext_resource type="Script" path="res://Scripts/player.gd" id="1_6iwcr"]
+[ext_resource type="Texture2D" uid="uid://dvnhf46qh2hji" path="res://AssetBundle/Sprites/Foxy.png" id="1_p5adj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_brgtk"]
+atlas = ExtResource("1_p5adj")
+region = Rect2(0, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnfh3"]
+atlas = ExtResource("1_p5adj")
+region = Rect2(33, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3qbc"]
+atlas = ExtResource("1_p5adj")
+region = Rect2(66, 0, 33, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nlumx"]
+atlas = ExtResource("1_p5adj")
+region = Rect2(99, 0, 33, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hl1xl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_brgtk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jnfh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3qbc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nlumx")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_6iwcr")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_hl1xl")
+animation = &"idle"
+autoplay = "idle"

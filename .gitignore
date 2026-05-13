@@ -1,0 +1,15 @@
+# Godot 自动生成文件
+.import/
+export/
+build/
+*.translation
+
+# 系统文件
+.DS_Store
+._*
+Thumbs.db
+
+# 编辑器配置
+.idea/
+.vscode/
+*.user
