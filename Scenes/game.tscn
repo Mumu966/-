@@ -1,0 +1,57 @@
+[gd_scene load_steps=5 format=3 uid="uid://bd07hgb5y5oi8"]
+
+[ext_resource type="Texture2D" uid="uid://c8m57ufl747r" path="res://AssetBundle/Sprites/ForestBackground.png" id="1_plfx2"]
+[ext_resource type="PackedScene" uid="uid://c17dnxjh4rxo5" path="res://Player/player.tscn" id="2_50irf"]
+[ext_resource type="PackedScene" uid="uid://b2pfmkt8tw3qg" path="res://Scenes/slime.tscn" id="3_7ipiu"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_aapi5"]
+distance = -86.9955
+
+[node name="Node2D" type="Node2D"]
+y_sort_enabled = true
+position = Vector2(-1445, -572)
+
+[node name="Background1" type="Sprite2D" parent="."]
+position = Vector2(303, 246)
+scale = Vector2(2.41581, 2.34654)
+texture = ExtResource("1_plfx2")
+metadata/_edit_lock_ = true
+
+[node name="Background2" type="Sprite2D" parent="."]
+position = Vector2(887, 248)
+scale = Vector2(2.475, 2.33571)
+texture = ExtResource("1_plfx2")
+metadata/_edit_lock_ = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(593, 245)
+zoom = Vector2(0.985, 0.985)
+metadata/_edit_lock_ = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="DOWN" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(584, 486)
+shape = SubResource("WorldBoundaryShape2D_aapi5")
+
+[node name="RIGHT" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1096, 262)
+rotation = -1.56671
+shape = SubResource("WorldBoundaryShape2D_aapi5")
+
+[node name="UP" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(602, -2)
+rotation = -3.14874
+shape = SubResource("WorldBoundaryShape2D_aapi5")
+
+[node name="LEFT" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(98, 224)
+rotation = 1.56968
+shape = SubResource("WorldBoundaryShape2D_aapi5")
+
+[node name="Player" parent="." instance=ExtResource("2_50irf")]
+position = Vector2(168, 318)
+scale = Vector2(3.905, 3.905)
+
+[node name="Slime" parent="." instance=ExtResource("3_7ipiu")]
+position = Vector2(943, 308)

@@ -1,0 +1,87 @@
+[gd_scene load_steps=13 format=3 uid="uid://b2pfmkt8tw3qg"]
+
+[ext_resource type="Texture2D" uid="uid://5e0eyxeayvfl" path="res://AssetBundle/Sprites/Slimer.png" id="1_mhpth"]
+[ext_resource type="Script" path="res://Scripts/enemy.gd" id="2_7qd6t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncqkm"]
+atlas = ExtResource("1_mhpth")
+region = Rect2(0, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_00s86"]
+atlas = ExtResource("1_mhpth")
+region = Rect2(41, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jgbuu"]
+atlas = ExtResource("1_mhpth")
+region = Rect2(82, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_smctd"]
+atlas = ExtResource("1_mhpth")
+region = Rect2(123, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_llw3y"]
+atlas = ExtResource("1_mhpth")
+region = Rect2(164, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0b1gl"]
+atlas = ExtResource("1_mhpth")
+region = Rect2(205, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mngbc"]
+atlas = ExtResource("1_mhpth")
+region = Rect2(246, 0, 41, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w70au"]
+atlas = ExtResource("1_mhpth")
+region = Rect2(287, 0, 41, 38)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vnbdg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncqkm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_00s86")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jgbuu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_smctd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_llw3y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0b1gl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mngbc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w70au")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_auah5"]
+
+[node name="Slime" type="Area2D"]
+script = ExtResource("2_7qd6t")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-8, -7)
+scale = Vector2(4.17698, 3.56399)
+sprite_frames = SubResource("SpriteFrames_vnbdg")
+autoplay = "default"
+frame_progress = 0.722863
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-7, 30)
+scale = Vector2(5.60163, 5.33461)
+shape = SubResource("CircleShape2D_auah5")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
